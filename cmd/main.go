@@ -2,23 +2,49 @@ package main
 
 import (
 	"app/bigint"
+	"bufio"
 	"fmt"
+	"os"
+	"strings"
 )
 
 func main() {
-	a, err := bigint.NewInt("4354556")
+	reader := bufio.NewReader(os.Stdin)
+
+	fmt.Print("Enter first number: ")
+	input1, _ := reader.ReadString('\n')
+	input1 = strings.TrimSpace(input1)
+
+	fmt.Print("Enter operation (+, -, *, /): ")
+	op, _ := reader.ReadString('\n')
+	op = strings.TrimSpace(op)
+
+	fmt.Print("Enter second number: ")
+	input2, _ := reader.ReadString('\n')
+	input2 = strings.TrimSpace(input2)
+
+	a, err := bigint.NewInt(input1)
 	if err != nil {
-		panic(err)
+		fmt.Println("Invalid first number:", err)
+		return
 	}
 
-	b, err := bigint.NewInt("87")
+	b, err := bigint.NewInt(input2)
 	if err != nil {
-		panic(err)
+		fmt.Println("Invalid second number:", err)
+		return
 	}
 
-	// sum := bigint.Add(a, b)
-	// fmt.Println(sum.Value)
-
-	div := bigint.Divide(a, b)
-	fmt.Println(div.Value)
+	switch op {
+	case "+":
+		fmt.Println(bigint.Add(a, b).Value)
+	case "-":
+		fmt.Println(bigint.Sub(a, b).Value)
+	case "*":
+		fmt.Println(bigint.Multiply(a, b).Value)
+	case "/":
+		fmt.Println(bigint.Divide(a, b).Value)
+	default:
+		fmt.Println("Unknown operation:", op)
+	}
 }
